@@ -1,0 +1,456 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "ANGULAR_UI",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": "ANGULAR",
+      "hasUi": true,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.wissensalt.test.sar"
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT"
+    ],
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": ""
+      },
+      {
+        "method": "POST",
+        "path": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": ""
+      },
+      {
+        "method": "POST",
+        "path": "/",
+        "source_file": "RegistrationEndPointImpl.java",
+        "controller": "RegistrationEndPointImpl",
+        "route_type": "rest_api"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "component": "DashboardComponent"
+      },
+      {
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "component": "LoginFormComponent"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 64478,
+      "baseUrl": "http://localhost:64478"
+    },
+    "_existing_tests_for_validation": {
+      "SELENIUM": [
+        "src/test/java/com/wissensalt/test/sar/APIErrorBuilder.java"
+      ],
+      "MOCK_MVC": [
+        "src/test/java/com/wissensalt/test/sar/SpringAngularRegistrationApplicationTests.java"
+      ]
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_source_analysis",
+      "llmEnhanced": false,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 3,
+      "uiRoutesDetected": 2,
+      "pagesAnalyzed": 3,
+      "message": "Generated from deep source analysis: 3 API endpoint(s), 2 UI route(s), 3 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+    },
+    "tests": [
+      {
+        "name": "Navigate to /dashboard and verify page content renders correctly",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/dashboard"
+          }
+        ],
+        "component": "DashboardComponent"
+      },
+      {
+        "name": "Page /dashboard renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/dashboard",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/dashboard"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify /login displays heading Please sign in",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Please sign in"
+          },
+          {
+            "type": "fill",
+            "locator": "#username",
+            "value": "User Name"
+          },
+          {
+            "type": "fill",
+            "locator": "#password",
+            "value": "TestPassword123!"
+          },
+          {
+            "type": "click",
+            "locator": "#username button, #username input[type=submit]"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Exception"
+          }
+        ],
+        "component": "LoginFormComponent"
+      },
+      {
+        "name": "Page /login renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_visible",
+            "text": "Please sign in"
+          }
+        ]
+      },
+      {
+        "name": "Submit empty form on /login shows validation error",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/login",
+        "source_file": "app-routing.module.ts",
+        "page_type": "angular_route",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/login"
+          },
+          {
+            "type": "click",
+            "locator": "#username button:has-text(\"Submit\"), #username input[type=submit], #username button"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "500 Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "component": "LoginFormComponent"
+      },
+      {
+        "name": "Verify servlet at /auth/logout handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/auth/logout"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "GET /auth/logout \u2014 endpoint responds without server error",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "GET"
+      },
+      {
+        "name": "POST /auth/logout \u2014 handles empty body gracefully",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST"
+      },
+      {
+        "name": "POST /auth/logout \u2014 edge case with invalid content type",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/logout",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST_BAD_CONTENT_TYPE"
+      },
+      {
+        "name": "Verify servlet at /auth/login handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/auth/login"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "GET /auth/login \u2014 endpoint responds without server error",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "GET"
+      },
+      {
+        "name": "POST /auth/login \u2014 handles empty body gracefully",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST"
+      },
+      {
+        "name": "POST /auth/login \u2014 edge case with invalid content type",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/auth/login",
+        "source_file": "IAuthEndPoint.java",
+        "controller": "",
+        "route_type": "endpoint",
+        "method": "POST_BAD_CONTENT_TYPE"
+      }
+    ]
+  },
+  "generatedFiles": [
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": false,
+    "containerBinary": null,
+    "appStartCommand": "java -jar target/*.jar --server.port=64478",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "docker run --rm -v C:\\migrations\\workspace_restores\\d4700fff-52fb-4559-9a7a-ec64073bd8e2\\tests-20260624-122431-60fec922\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      }
+    ],
+    "baseUrl": "http://localhost:64478",
+    "containerBaseUrl": "http://host.docker.internal:64478",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation (no-server server on http://localhost:64478): 1 tests run, 0 passed, 1 failed.",
+    "startup": {
+      "required": false,
+      "started": false,
+      "server_type": "none"
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "status": "skipped",
+        "executed": false,
+        "message": "Server not available \u2014 cannot run tests that require a live application",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "report_available": true,
+        "report_tool": "playwright"
+      },
+      {
+        "tool": "SELENIUM_EXISTING",
+        "status": "skipped",
+        "executed": false,
+        "message": "Server not available \u2014 skipping existing SELENIUM tests (requires live server)",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "cmd": [
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "-Dtest=SpringAngularRegistrationApplicationTests",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 11.048,
+        "output": "re correct and that the postmaster is accepting TCP/IP connections.\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1762)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:593)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:515)\r\n\tat org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:320)\r\n\tat org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:222)\r\n\tat org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:318)\r\n\tat org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:224)\r\n\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveNamedBean(DefaultListableBeanFactory.java:1115)\r\n\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:407)\r\n\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.getBean(DefaultListableBeanFactory.java:341)\r\n\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.getBean(DefaultListableBeanFactory.java:335)\r\n\tat org.springframework.boot.autoconfigure.jdbc.DataSourceInitializerPostProcessor.postProcessAfterInitialization(DataSourceInitializerPostProcessor.java:55)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsAfterInitialization(AbstractAutowireCapableBeanFactory.java:429)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1766)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:593)\r\n\t... 64 common frames omitted\r\nCaused by: org.springframework.jdbc.datasource.init.UncategorizedScriptException: Failed to execute database script; nested exception is org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\r\n\tat org.springframework.jdbc.datasource.init.DatabasePopulatorUtils.execute(DatabasePopulatorUtils.java:58)\r\n\tat org.springframework.boot.autoconfigure.jdbc.DataSourceInitializer.runScripts(DataSourceInitializer.java:210)\r\n\tat org.springframework.boot.autoconfigure.jdbc.DataSourceInitializer.createSchema(DataSourceInitializer.java:104)\r\n\tat org.springframework.boot.autoconfigure.jdbc.DataSourceInitializerInvoker.afterPropertiesSet(DataSourceInitializerInvoker.java:64)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1821)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1758)\r\n\t... 78 common frames omitted\r\nCaused by: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\r\n\tat org.springframework.jdbc.datasource.DataSourceUtils.getConnection(DataSourceUtils.java:81)\r\n\tat org.springframework.jdbc.datasource.init.DatabasePopulatorUtils.execute(DatabasePopulatorUtils.java:46)\r\n\t... 83 common frames omitted\r\nCaused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\r\n\tat org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:280)\r\n\tat org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:49)\r\n\tat org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:195)\r\n\tat org.postgresql.Driver.makeConnection(Driver.java:454)\r\n\tat org.postgresql.Driver.connect(Driver.java:256)\r\n\tat com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:136)\r\n\tat com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:369)\r\n\tat com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:198)\r\n\tat com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:467)\r\n\tat com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:541)\r\n\tat com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)\r\n\tat com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)\r\n\tat org.springframework.jdbc.datasource.DataSourceUtils.fetchConnection(DataSourceUtils.java:157)\r\n\tat org.springframework.jdbc.datasource.DataSourceUtils.doGetConnection(DataSourceUtils.java:115)\r\n\tat org.springframework.jdbc.datasource.DataSourceUtils.getConnection(DataSourceUtils.java:78)\r\n\t... 84 common frames omitted\r\nCaused by: java.net.ConnectException: Connection refused: getsockopt\r\n\tat java.base/sun.nio.ch.Net.pollConnect(Native Method)\r\n\tat java.base/sun.nio.ch.Net.pollConnectNow(Net.java:639)\r\n\tat java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:543)\r\n\tat java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:594)\r\n\tat java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284)\r\n\tat java.base/java.net.Socket.connect(Socket.java:659)\r\n\tat org.postgresql.core.PGStream.<init>(PGStream.java:70)\r\n\tat org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:91)\r\n\tat org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:192)\r\n\t... 98 common frames omitted\r\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 3.337 s <<< FAILURE! - in com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests\r\n[ERROR] testRegisterUser(com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests)  Time elapsed: 0.006 s  <<< ERROR!\r\njava.lang.IllegalStateException: Failed to load ApplicationContext\nCaused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaConfiguration': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/autoconfigure/jdbc/DataSourceConfiguration$Hikari.class]: Initialization of bean failed; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'org.springframework.boot.autoconfigure.jdbc.DataSourceInitializerInvoker': Invocation of init method failed; nested exception is org.springframework.jdbc.datasource.init.UncategorizedScriptException: Failed to execute database script; nested exception is org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/autoconfigure/jdbc/DataSourceConfiguration$Hikari.class]: Initialization of bean failed; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'org.springframework.boot.autoconfigure.jdbc.DataSourceInitializerInvoker': Invocation of init method failed; nested exception is org.springframework.jdbc.datasource.init.UncategorizedScriptException: Failed to execute database script; nested exception is org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'org.springframework.boot.autoconfigure.jdbc.DataSourceInitializerInvoker': Invocation of init method failed; nested exception is org.springframework.jdbc.datasource.init.UncategorizedScriptException: Failed to execute database script; nested exception is org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: org.springframework.jdbc.datasource.init.UncategorizedScriptException: Failed to execute database script; nested exception is org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: java.net.ConnectException: Connection refused: getsockopt\n\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[ERROR] Errors: \r\n[ERROR]   SpringAngularRegistrationApplicationTests.testRegisterUser \ufffd IllegalState Fail...\r\n[INFO] \r\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  9.504 s\r\n[INFO] Finished at: 2026-06-24T17:59:03+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project spring-angular-registration: There are test failures.\r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\migration_job_copies\\cfb9b944959e4c4082f37ce8605a4c9d-original\\spring-angular-registration\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "output_tail": "--------------------------------------------------\r\n[INFO] Total time:  9.504 s\r\n[INFO] Finished at: 2026-06-24T17:59:03+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project spring-angular-registration: There are test failures.\r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\migration_job_copies\\cfb9b944959e4c4082f37ce8605a4c9d-original\\spring-angular-registration\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "tests_run": 1,
+        "tests_passed": 0,
+        "tests_failed": 1,
+        "executed": true,
+        "status": "failed",
+        "test_type": "existing"
+      }
+    ],
+    "tests_run": 1,
+    "tests_passed": 0,
+    "tests_failed": 1,
+    "execution_mode": "external_validation",
+    "base_url": "http://localhost:64478",
+    "server_type": "no-server"
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 1,
+    "tests_passed": 0,
+    "tests_failed": 1,
+    "message": "External validation (no-server server on http://localhost:64478): 1 tests run, 0 passed, 1 failed.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "status": "skipped",
+        "executed": false,
+        "message": "Server not available \u2014 cannot run tests that require a live application",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "report_available": true,
+        "report_tool": "playwright"
+      },
+      {
+        "tool": "SELENIUM_EXISTING",
+        "status": "skipped",
+        "executed": false,
+        "message": "Server not available \u2014 skipping existing SELENIUM tests (requires live server)",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "cmd": [
+          "C:\\Users\\Afzal\\.m2\\wrapper\\dists\\apache-maven-3.9.11-bin\\6mqf5t809d9geo83kj4ttckcbc\\apache-maven-3.9.11\\bin\\mvn.cmd",
+          "-Dtest=SpringAngularRegistrationApplicationTests",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 11.048,
+        "output": "re correct and that the postmaster is accepting TCP/IP connections.\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1762)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:593)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:515)\r\n\tat org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:320)\r\n\tat org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:222)\r\n\tat org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:318)\r\n\tat org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:224)\r\n\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveNamedBean(DefaultListableBeanFactory.java:1115)\r\n\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:407)\r\n\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.getBean(DefaultListableBeanFactory.java:341)\r\n\tat org.springframework.beans.factory.support.DefaultListableBeanFactory.getBean(DefaultListableBeanFactory.java:335)\r\n\tat org.springframework.boot.autoconfigure.jdbc.DataSourceInitializerPostProcessor.postProcessAfterInitialization(DataSourceInitializerPostProcessor.java:55)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsAfterInitialization(AbstractAutowireCapableBeanFactory.java:429)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1766)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:593)\r\n\t... 64 common frames omitted\r\nCaused by: org.springframework.jdbc.datasource.init.UncategorizedScriptException: Failed to execute database script; nested exception is org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\r\n\tat org.springframework.jdbc.datasource.init.DatabasePopulatorUtils.execute(DatabasePopulatorUtils.java:58)\r\n\tat org.springframework.boot.autoconfigure.jdbc.DataSourceInitializer.runScripts(DataSourceInitializer.java:210)\r\n\tat org.springframework.boot.autoconfigure.jdbc.DataSourceInitializer.createSchema(DataSourceInitializer.java:104)\r\n\tat org.springframework.boot.autoconfigure.jdbc.DataSourceInitializerInvoker.afterPropertiesSet(DataSourceInitializerInvoker.java:64)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1821)\r\n\tat org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1758)\r\n\t... 78 common frames omitted\r\nCaused by: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\r\n\tat org.springframework.jdbc.datasource.DataSourceUtils.getConnection(DataSourceUtils.java:81)\r\n\tat org.springframework.jdbc.datasource.init.DatabasePopulatorUtils.execute(DatabasePopulatorUtils.java:46)\r\n\t... 83 common frames omitted\r\nCaused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\r\n\tat org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:280)\r\n\tat org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:49)\r\n\tat org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:195)\r\n\tat org.postgresql.Driver.makeConnection(Driver.java:454)\r\n\tat org.postgresql.Driver.connect(Driver.java:256)\r\n\tat com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:136)\r\n\tat com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:369)\r\n\tat com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:198)\r\n\tat com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:467)\r\n\tat com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:541)\r\n\tat com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)\r\n\tat com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)\r\n\tat org.springframework.jdbc.datasource.DataSourceUtils.fetchConnection(DataSourceUtils.java:157)\r\n\tat org.springframework.jdbc.datasource.DataSourceUtils.doGetConnection(DataSourceUtils.java:115)\r\n\tat org.springframework.jdbc.datasource.DataSourceUtils.getConnection(DataSourceUtils.java:78)\r\n\t... 84 common frames omitted\r\nCaused by: java.net.ConnectException: Connection refused: getsockopt\r\n\tat java.base/sun.nio.ch.Net.pollConnect(Native Method)\r\n\tat java.base/sun.nio.ch.Net.pollConnectNow(Net.java:639)\r\n\tat java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:543)\r\n\tat java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:594)\r\n\tat java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284)\r\n\tat java.base/java.net.Socket.connect(Socket.java:659)\r\n\tat org.postgresql.core.PGStream.<init>(PGStream.java:70)\r\n\tat org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:91)\r\n\tat org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:192)\r\n\t... 98 common frames omitted\r\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 3.337 s <<< FAILURE! - in com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests\r\n[ERROR] testRegisterUser(com.wissensalt.test.sar.SpringAngularRegistrationApplicationTests)  Time elapsed: 0.006 s  <<< ERROR!\r\njava.lang.IllegalStateException: Failed to load ApplicationContext\nCaused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaConfiguration': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/autoconfigure/jdbc/DataSourceConfiguration$Hikari.class]: Initialization of bean failed; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'org.springframework.boot.autoconfigure.jdbc.DataSourceInitializerInvoker': Invocation of init method failed; nested exception is org.springframework.jdbc.datasource.init.UncategorizedScriptException: Failed to execute database script; nested exception is org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/autoconfigure/jdbc/DataSourceConfiguration$Hikari.class]: Initialization of bean failed; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'org.springframework.boot.autoconfigure.jdbc.DataSourceInitializerInvoker': Invocation of init method failed; nested exception is org.springframework.jdbc.datasource.init.UncategorizedScriptException: Failed to execute database script; nested exception is org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'org.springframework.boot.autoconfigure.jdbc.DataSourceInitializerInvoker': Invocation of init method failed; nested exception is org.springframework.jdbc.datasource.init.UncategorizedScriptException: Failed to execute database script; nested exception is org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: org.springframework.jdbc.datasource.init.UncategorizedScriptException: Failed to execute database script; nested exception is org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection; nested exception is org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.\nCaused by: java.net.ConnectException: Connection refused: getsockopt\n\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[ERROR] Errors: \r\n[ERROR]   SpringAngularRegistrationApplicationTests.testRegisterUser \ufffd IllegalState Fail...\r\n[INFO] \r\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  9.504 s\r\n[INFO] Finished at: 2026-06-24T17:59:03+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project spring-angular-registration: There are test failures.\r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\migration_job_copies\\cfb9b944959e4c4082f37ce8605a4c9d-original\\spring-angular-registration\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "output_tail": "--------------------------------------------------\r\n[INFO] Total time:  9.504 s\r\n[INFO] Finished at: 2026-06-24T17:59:03+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.1:test (default-test) on project spring-angular-registration: There are test failures.\r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\migration_job_copies\\cfb9b944959e4c4082f37ce8605a4c9d-original\\spring-angular-registration\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nWARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Afzal/.m2/wrapper/dists/apache-maven-3.9.11-bin/6mqf5t809d9geo83kj4ttckcbc/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner\nWARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release",
+        "tests_run": 1,
+        "tests_passed": 0,
+        "tests_failed": 1,
+        "executed": true,
+        "status": "failed",
+        "test_type": "existing"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Generated Playwright Functional Tests",
+  "status": "skipped",
+  "statusText": "Server not available \u2014 cannot run tests that require a live application",
+  "startTime": 1782304132925,
+  "endTime": 1782304132925,
+  "duration": 0,
+  "spec": "generated-functional.spec.ts",
+  "tests": [
+    {
+      "title": "Functional Test Suite",
+      "ok": false,
+      "duration": 0,
+      "annotations": [
+        {
+          "type": "skipped",
+          "description": "Server not available \u2014 cannot run tests that require a live application"
+        }
+      ]
+    }
+  ]
+}
